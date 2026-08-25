@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Land-Based Wealth Planning Call — Alex Mercer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="card-container">
+  <div class="calendly-card" id="mainCard">
+    <!-- Top-Right Calendly Ribbon -->
+    <div class="ribbon-badge">
+      <div class="ribbon-content">
+        <span class="ribbon-sub">POWERED BY</span>
+        <span class="ribbon-main">Calendly</span>
+      </div>
+    </div>
+
+    <!-- ============ LEFT PANEL ============ -->
+    <div class="left-col">
+      <!-- Back button (active during form and confirm steps) -->
+      <button class="back-circle-btn hidden" id="backBtn" type="button" aria-label="Go back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <div class="host-title">Alex Mercer</div>
+      <h1 class="event-headline">Land-Based Wealth Planning Call</h1>
+
+      <div class="meta-item duration-item">
+        <svg class="meta-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span class="duration-text">1 hr</span>
+      </div>
+
+      <!-- Booking Slot Info (Shown when date/time is chosen) -->
+      <div class="meta-item slot-selected-info hidden" id="slotInfoMeta">
+        <svg class="meta-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span id="slotDateTimeSummary"></span>
+      </div>
+
+      <div class="meta-item tz-selected-info hidden" id="tzInfoMeta">
+        <svg class="meta-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span id="tzSummaryText">India Standard Time</span>
+      </div>
+
+      <!-- Description Section -->
+      <div class="event-details-text" id="detailsText">
+        <p class="paragraph-strong">Before you book: this isn't a session with a land broker.</p>
+        <p>If "compounding wealth through farmland" doesn't already resonate, this probably isn't the right fit — no hard feelings.</p>
+        <p class="section-heading-text">Who this is for</p>
+        <p>Working professionals who already earn well and want to move beyond mutual funds or a second flat, and are exploring agricultural land as a long-term, physical asset class.</p>
+        <p class="section-heading-text">Who this isn't for</p>
+        <p>If you're after a get-rich-quick play, short-term trading tips, or you don't have capital ready to deploy soon, this call won't be useful for you. Not for people looking for free advice with no intent to act.</p>
+      </div>
+
+      <div class="bottom-policy-links">
+        <a href="javascript:void(0)" id="cookieBtn">Cookie settings</a>
+        <a href="javascript:void(0)" id="privacyBtn">Privacy</a>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT PANEL ============ -->
+    <div class="right-col">
+
+      <!-- STEP 1: Date & Time Picker -->
+      <div class="step-panel" id="calendarPanel">
+        <h2 class="right-title">Select a Date &amp; Time</h2>
+
+        <div class="calendar-wrapper">
+          <!-- Calendar Section -->
+          <div class="calendar-block">
+            <div class="month-header">
+              <button class="cal-nav-btn" id="prevBtn" type="button" aria-label="Previous month">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0069ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <div class="month-title" id="monthDisplay">September 2026</div>
+              <button class="cal-nav-btn" id="nextBtn" type="button" aria-label="Next month">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0069ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <table class="cal-table" aria-label="Select Date">
+              <thead>
+                <tr>
+                  <th>Mon</th>
+                  <th>Tue</th>
+                  <th>Wed</th>
+                  <th>Thu</th>
+                  <th>Fri</th>
+                  <th>Sat</th>
+                  <th>Sun</th>
+                </tr>
+              </thead>
+              <tbody id="calGrid">
+                <!-- Rendered by script.js -->
+              </tbody>
+            </table>
+
+            <!-- Timezone selector -->
+            <div class="timezone-box">
+              <div class="tz-title">Time zone</div>
+              <div class="tz-selector" id="tzDropdownTrigger">
+                <svg class="globe-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span class="tz-current-label" id="tzDisplayLabel">India Standard Time (<span id="tzClock">4:50pm</span>)</span>
+                <span class="caret-down">▾</span>
+              </div>
+              <div class="tz-options-list hidden" id="tzOptionsList">
+                <div class="tz-choice selected" data-tz="Asia/Kolkata" data-name="India Standard Time">India Standard Time</div>
+                <div class="tz-choice" data-tz="America/New_York" data-name="Eastern Time - US & Canada">Eastern Time - US & Canada</div>
+                <div class="tz-choice" data-tz="America/Los_Angeles" data-name="Pacific Time - US & Canada">Pacific Time - US & Canada</div>
+                <div class="tz-choice" data-tz="Europe/London" data-name="UK, Ireland, Lisbon Time">UK, Ireland, Lisbon Time</div>
+                <div class="tz-choice" data-tz="Asia/Dubai" data-name="Gulf Standard Time">Gulf Standard Time (Dubai)</div>
+                <div class="tz-choice" data-tz="Asia/Singapore" data-name="Singapore Time">Singapore Time</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Time Slots Slide-in Column (Revealed on date selection) -->
+          <div class="slots-block hidden" id="slotsBlock">
+            <div class="slots-date-title" id="slotsDateTitle"></div>
+            <div class="slots-list-wrapper" id="slotsContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Booking Form -->
+      <div class="step-panel hidden" id="formPanel">
+        <h2 class="right-title">Enter Details</h2>
+
+        <form id="bookingForm" class="booking-form" novalidate>
+          <!-- Name -->
+          <div class="field-row" data-field="name">
+            <label for="fieldName">Name <span class="req">*</span></label>
+            <input type="text" id="fieldName" name="name" class="input-control" required>
+            <span class="err-text">Please enter your name.</span>
+          </div>
+
+          <!-- Email -->
+          <div class="field-row" data-field="email">
+            <label for="fieldEmail">Email <span class="req">*</span></label>
+            <input type="email" id="fieldEmail" name="email" class="input-control" required>
+            <span class="err-text">Please enter a valid email address.</span>
+          </div>
+
+          <!-- Add Guests -->
+          <div class="field-row">
+            <button type="button" class="action-link-btn" id="guestsToggleBtn">+ Add Guests</button>
+            <div class="guests-field hidden" id="guestsSection">
+              <label for="fieldGuests">Guest Email(s) <span class="optional-tag">Notify up to 10 additional guests</span></label>
+              <textarea id="fieldGuests" name="guests" class="textarea-control" placeholder="guest@example.com" rows="2"></textarea>
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="field-row" data-field="phone">
+            <label for="fieldPhone">Phone Number <span class="optional-tag">Optional</span></label>
+            <input type="tel" id="fieldPhone" name="phone" class="input-control" placeholder="+91 98765 43210">
+          </div>
+
+          <!-- Capital Ready Question -->
+          <div class="field-row" data-field="capitalReady">
+            <label class="label-heading">Do you have capital ready to deploy within 30 days? <span class="req">*</span></label>
+            <div class="options-group radio-group">
+              <label class="custom-option">
+                <input type="radio" name="capitalReady" value="yes" required>
+                <span class="radio-indicator"></span>
+                <span class="option-lbl">Yes</span>
+              </label>
+              <label class="custom-option">
+                <input type="radio" name="capitalReady" value="no" required>
+                <span class="radio-indicator"></span>
+                <span class="option-lbl">No</span>
+              </label>
+              <label class="custom-option">
+                <input type="radio" name="capitalReady" value="exploring" required>
+                <span class="radio-indicator"></span>
+                <span class="option-lbl">Not yet, still exploring</span>
+              </label>
+            </div>
+            <span class="err-text">Please select an option.</span>
+          </div>
+
+          <!-- Goals (Checkboxes) -->
+          <div class="field-row" data-field="goals">
+            <label class="label-heading">What are you hoping to get out of this call? <span class="optional-tag">Select all that apply</span></label>
+            <div class="options-group checkbox-group">
+              <label class="custom-option">
+                <input type="checkbox" name="goals" value="diversify">
+                <span class="checkbox-indicator"></span>
+                <span class="option-lbl">Diversify beyond stocks/mutual funds</span>
+              </label>
+              <label class="custom-option">
+                <input type="checkbox" name="goals" value="passive">
+                <span class="checkbox-indicator"></span>
+                <span class="option-lbl">Build a long-term passive asset</span>
+              </label>
+              <label class="custom-option">
+                <input type="checkbox" name="goals" value="specific_land">
+                <span class="checkbox-indicator"></span>
+                <span class="option-lbl">Evaluate a specific land opportunity</span>
+              </label>
+              <label class="custom-option">
+                <input type="checkbox" name="goals" value="general">
+                <span class="checkbox-indicator"></span>
+                <span class="option-lbl">General understanding of agri-land investing</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Source (Dropdown) -->
+          <div class="field-row" data-field="source">
+            <label for="fieldSource">How did you hear about this? <span class="req">*</span></label>
+            <div class="select-box">
+              <select id="fieldSource" name="source" class="select-control" required>
+                <option value="" disabled selected>Please select...</option>
+                <option value="twitter">Twitter / X</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="youtube">YouTube</option>
+                <option value="instagram">Instagram</option>
+                <option value="referral">Referral from a friend</option>
+                <option value="newsletter">Newsletter</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+            <span class="err-text">Please select how you heard about this.</span>
+          </div>
+
+          <!-- Notes -->
+          <div class="field-row" data-field="notes">
+            <label for="fieldNotes">Anything else you'd like to share before the call? <span class="optional-tag">Optional</span></label>
+            <textarea id="fieldNotes" name="notes" class="textarea-control" rows="3"></textarea>
+          </div>
+
+          <div class="terms-text">
+            By proceeding, you confirm that you agree to Calendly's <a href="javascript:void(0)">Terms of Use</a> and <a href="javascript:void(0)">Privacy Notice</a>.
+          </div>
+
+          <button type="submit" class="submit-event-btn">Schedule Event</button>
+        </form>
+      </div>
+
+      <!-- STEP 3: Confirmation -->
+      <div class="step-panel hidden" id="confirmPanel">
+        <div class="confirm-content">
+          <div class="check-circle-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="confirm-heading">You are scheduled</h2>
+          <p class="confirm-subheading">A calendar invitation has been sent to your email address.</p>
+
+          <div class="confirmed-summary-card">
+            <h3 class="confirmed-event-title">Land-Based Wealth Planning Call</h3>
+            <div class="confirmed-line">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>1 hr</span>
+            </div>
+            <div class="confirmed-line">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span id="confirmSlotDetails"></span>
+            </div>
+            <div class="confirmed-line">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span id="confirmTzDetails">India Standard Time</span>
+            </div>
+            <div class="confirmed-line">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 10l5 5-5 5"></path>
+                <path d="M4 4v7a4 4 0 0 0 4 4h12"></path>
+              </svg>
+              <span>Web conferencing details to follow.</span>
+            </div>
+          </div>
+
+          <div class="cal-sync-btns">
+            <button type="button" class="sync-btn" onclick="alert('Demo: Added to Google Calendar')">Add to Google Calendar</button>
+            <button type="button" class="sync-btn" onclick="alert('Demo: Added to Outlook')">Outlook Calendar</button>
+            <button type="button" class="sync-btn" onclick="alert('Demo: Downloaded .ics')">iCal / ICS File</button>
+          </div>
+
+          <button type="button" class="rebook-link" id="rebookBtn">Schedule another event</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
